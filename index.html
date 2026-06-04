@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بانک پرامپت - شرکت بانیان صنعت پرشین</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: rgb(170, 180, 250);
+    --glass: rgba(255,255,255,0.45);
+    --glass-border: rgba(255,255,255,0.7);
+    --glass-shadow: rgba(120,130,220,0.18);
+    --accent: #4f5ecf;
+    --accent2: #7c8ef5;
+    --text: #1e2060;
+    --text-light: #4a4f8a;
+    --danger: #e74c6e;
+    --success: #3dd6a3;
+    --warn: #f5a623;
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--text);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Animated background blobs */
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+  }
+  body::before {
+    width: 500px; height: 500px;
+    background: rgba(255,255,255,0.3);
+    top: -100px; right: -100px;
+    animation: blobMove1 12s ease-in-out infinite alternate;
+  }
+  body::after {
+    width: 400px; height: 400px;
+    background: rgba(100,120,255,0.2);
+    bottom: -80px; left: -80px;
+    animation: blobMove2 15s ease-in-out infinite alternate;
+  }
+  @keyframes blobMove1 { 0%{transform:translate(0,0) scale(1);} 100%{transform:translate(40px,60px) scale(1.1);} }
+  @keyframes blobMove2 { 0%{transform:translate(0,0) scale(1);} 100%{transform:translate(-30px,-50px) scale(1.15);} }
+
+  /* HEADER */
+  header {
+    position: relative; z-index: 10;
+    padding: 28px 40px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(18px);
+    border-bottom: 1.5px solid var(--glass-border);
+    box-shadow: 0 4px 32px rgba(80,90,200,0.08);
+  }
+  .header-brand { display: flex; align-items: center; gap: 18px; }
+  .logo-wrap {
+    width: 72px; height: 72px; border-radius: 18px;
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(80,90,200,0.12);
+  }
+  .logo-wrap img { width: 100%; height: 100%; object-fit: contain; background: transparent; }
+  .logo-placeholder {
+    width: 72px; height: 72px; border-radius: 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; color: #fff; font-weight: 800;
+    box-shadow: 0 4px 18px rgba(80,90,200,0.25);
+  }
+  .header-title h1 {
+    font-size: 1.55rem; font-weight: 800; color: var(--text);
+    letter-spacing: -0.5px;
+  }
+  .header-title p {
+    font-size: 0.88rem; color: var(--text-light); font-weight: 500; margin-top: 2px;
+  }
+  .header-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; border-radius: 50px; padding: 8px 22px;
+    font-size: 0.82rem; font-weight: 600;
+    box-shadow: 0 4px 18px rgba(80,90,200,0.22);
+  }
+
+  /* MAIN */
+  main { position: relative; z-index: 5; padding: 40px 36px 60px; }
+
+  /* SECTION GRID */
+  .sections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  /* UNIT CARD */
+  .unit-card {
+    background: var(--glass);
+    backdrop-filter: blur(22px);
+    border: 1.5px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 36px var(--glass-shadow);
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+    position: relative;
+  }
+  .unit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(80,90,200,0.18);
+  }
+  .unit-card-header {
+    padding: 22px 24px 18px;
+    display: flex; align-items: center; gap: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.4);
+  }
+  .unit-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .unit-card-info h2 { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+  .unit-card-info p { font-size: 0.8rem; color: var(--text-light); margin-top: 3px; }
+  .unit-card-footer {
+    padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .prompt-count {
+    font-size: 0.8rem; font-weight: 600; color: var(--text-light);
+    background: rgba(80,90,200,0.1); border-radius: 50px; padding: 4px 12px;
+  }
+  .lock-icon { font-size: 18px; opacity: 0.55; }
+  .public-badge {
+    font-size: 0.75rem; font-weight: 600; color: var(--success);
+    background: rgba(61,214,163,0.12); border-radius: 50px; padding: 4px 12px;
+  }
+  .unlock-btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; border: none; border-radius: 50px;
+    padding: 7px 18px; font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; font-family: 'Vazirmatn', sans-serif;
+    box-shadow: 0 3px 12px rgba(80,90,200,0.22);
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .unlock-btn:hover { opacity: 0.88; transform: scale(1.04); }
+
+  /* MODAL OVERLAY */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(20,25,80,0.35);
+    backdrop-filter: blur(10px);
+    z-index: 100; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+
+  /* PASSWORD MODAL */
+  .password-modal {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(30px);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 44px 44px 36px;
+    width: 100%; max-width: 420px;
+    box-shadow: 0 24px 80px rgba(60,70,200,0.18);
+    text-align: center;
+    animation: modalIn 0.3s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes modalIn { from{transform:scale(0.88) translateY(20px);opacity:0;} to{transform:scale(1);opacity:1;} }
+  .password-modal .modal-icon { font-size: 44px; margin-bottom: 14px; }
+  .password-modal h3 { font-size: 1.2rem; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+  .password-modal p { font-size: 0.85rem; color: var(--text-light); margin-bottom: 26px; }
+  .pw-input-wrap { position: relative; margin-bottom: 16px; }
+  .pw-input-wrap input {
+    width: 100%; padding: 14px 48px 14px 18px;
+    border: 2px solid rgba(80,90,200,0.18);
+    border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.7);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 1rem; color: var(--text);
+    outline: none; transition: border-color 0.2s;
+    direction: ltr; text-align: center; letter-spacing: 4px;
+  }
+  .pw-input-wrap input:focus { border-color: var(--accent); }
+  .pw-toggle {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    cursor: pointer; font-size: 18px; opacity: 0.5;
+  }
+  .pw-error { color: var(--danger); font-size: 0.82rem; margin-bottom: 12px; display: none; }
+  .pw-error.show { display: block; }
+  .modal-btns { display: flex; gap: 10px; }
+  .btn-primary {
+    flex: 1; padding: 13px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; border: none; border-radius: var(--radius-sm);
+    font-family: 'Vazirmatn', sans-serif; font-size: 0.95rem; font-weight: 700;
+    cursor: pointer; transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-secondary {
+    padding: 13px 20px;
+    background: rgba(80,90,200,0.08);
+    color: var(--text-light); border: 1.5px solid rgba(80,90,200,0.15);
+    border-radius: var(--radius-sm);
+    font-family: 'Vazirmatn', sans-serif; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(80,90,200,0.15); }
+
+  /* UNIT DETAIL MODAL */
+  .unit-detail-modal {
+    background: rgba(240,243,255,0.92);
+    backdrop-filter: blur(30px);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 28px;
+    width: 100%; max-width: 860px;
+    max-height: 90vh;
+    box-shadow: 0 24px 80px rgba(60,70,200,0.18);
+    display: flex; flex-direction: column;
+    animation: modalIn 0.3s cubic-bezier(.34,1.56,.64,1);
+    overflow: hidden;
+  }
+  .detail-header {
+    padding: 26px 32px 20px;
+    border-bottom: 1.5px solid rgba(255,255,255,0.6);
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,0.4);
+    flex-shrink: 0;
+  }
+  .detail-header .unit-icon { width: 50px; height: 50px; font-size: 24px; }
+  .detail-header-info { flex: 1; }
+  .detail-header-info h2 { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+  .detail-header-info p { font-size: 0.82rem; color: var(--text-light); margin-top: 3px; }
+  .close-btn {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.8);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 18px; color: var(--text-light);
+    transition: background 0.2s;
+  }
+  .close-btn:hover { background: rgba(255,255,255,0.9); }
+
+  /* PROMPTS LIST */
+  .prompts-scroll { overflow-y: auto; flex: 1; padding: 24px 32px; }
+  .prompt-item {
+    background: rgba(255,255,255,0.65);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 18px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .prompt-item:hover { box-shadow: 0 8px 28px rgba(80,90,200,0.1); }
+  .prompt-item-header {
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .prompt-item-header.expanded { border-color: rgba(255,255,255,0.6); }
+  .prompt-num {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; font-size: 0.78rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .prompt-title { flex: 1; font-size: 0.95rem; font-weight: 700; color: var(--text); }
+  .chevron { font-size: 14px; color: var(--text-light); transition: transform 0.25s; }
+  .chevron.open { transform: rotate(180deg); }
+
+  .prompt-body { display: none; padding: 18px 20px 20px; }
+  .prompt-body.show { display: block; }
+  .prompt-text {
+    background: rgba(240,243,255,0.8);
+    border: 1px solid rgba(200,210,255,0.5);
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-size: 0.82rem; line-height: 2; color: var(--text);
+    white-space: pre-wrap; direction: rtl; text-align: right;
+    max-height: 340px; overflow-y: auto;
+    font-family: 'Vazirmatn', sans-serif;
+  }
+  .copy-btn {
+    margin-top: 12px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; border: none; border-radius: 10px;
+    font-family: 'Vazirmatn', sans-serif; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: opacity 0.2s, transform 0.15s;
+    box-shadow: 0 4px 14px rgba(80,90,200,0.22);
+  }
+  .copy-btn:hover { opacity: 0.88; transform: scale(1.03); }
+  .copy-btn.copied {
+    background: linear-gradient(135deg, var(--success), #2abc8a);
+  }
+
+  /* ADMIN PANEL */
+  .admin-section {
+    background: var(--glass);
+    backdrop-filter: blur(22px);
+    border: 1.5px solid var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 36px var(--glass-shadow);
+    padding: 30px 32px;
+    margin-bottom: 28px;
+  }
+  .admin-section h2 {
+    font-size: 1.1rem; font-weight: 800; color: var(--text);
+    margin-bottom: 6px; display: flex; align-items: center; gap: 10px;
+  }
+  .admin-section p { font-size: 0.83rem; color: var(--text-light); margin-bottom: 22px; }
+  .admin-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 180px; }
+  .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--text-light); }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 11px 14px;
+    border: 2px solid rgba(80,90,200,0.15);
+    border-radius: var(--radius-sm);
+    background: rgba(255,255,255,0.65);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.88rem; color: var(--text);
+    outline: none; transition: border-color 0.2s;
+    direction: rtl;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { min-height: 120px; resize: vertical; line-height: 1.8; }
+  .btn-add {
+    align-self: flex-start;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, var(--success), #2abc8a);
+    color: #fff; border: none; border-radius: var(--radius-sm);
+    font-family: 'Vazirmatn', sans-serif; font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; transition: opacity 0.2s;
+    box-shadow: 0 4px 14px rgba(61,214,163,0.25);
+  }
+  .btn-add:hover { opacity: 0.88; }
+
+  .admin-success {
+    background: rgba(61,214,163,0.15); color: #1a8a6a;
+    border: 1px solid rgba(61,214,163,0.4);
+    border-radius: 10px; padding: 12px 18px;
+    font-size: 0.85rem; font-weight: 600;
+    display: none; margin-top: 10px;
+  }
+  .admin-success.show { display: block; }
+
+  /* Manage prompts - delete */
+  .manage-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .manage-item {
+    background: rgba(255,255,255,0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .manage-item-title { flex: 1; font-size: 0.85rem; font-weight: 600; color: var(--text); }
+  .manage-item-unit { font-size: 0.75rem; color: var(--text-light); background: rgba(80,90,200,0.08); border-radius: 50px; padding: 3px 10px; }
+  .btn-delete {
+    padding: 6px 14px;
+    background: rgba(231,76,110,0.1); color: var(--danger);
+    border: 1px solid rgba(231,76,110,0.25);
+    border-radius: 8px; font-family: 'Vazirmatn', sans-serif;
+    font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-delete:hover { background: rgba(231,76,110,0.2); }
+
+  /* Section title */
+  .section-title {
+    font-size: 1.3rem; font-weight: 800; color: var(--text);
+    margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 2px;
+    background: linear-gradient(to left, transparent, rgba(80,90,200,0.2));
+  }
+
+  /* Admin toggle button */
+  .admin-toggle-wrap {
+    text-align: center; margin-bottom: 24px;
+  }
+  .admin-toggle-btn {
+    padding: 10px 28px;
+    background: rgba(255,255,255,0.45);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid var(--glass-border);
+    border-radius: 50px; color: var(--text-light);
+    font-family: 'Vazirmatn', sans-serif; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .admin-toggle-btn:hover { background: rgba(255,255,255,0.7); }
+
+  .admin-panel { display: none; }
+  .admin-panel.open { display: block; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(80,90,200,0.2); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(80,90,200,0.35); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: rgba(30,32,96,0.92); color: #fff;
+    padding: 12px 28px; border-radius: 50px;
+    font-size: 0.88rem; font-weight: 600;
+    z-index: 9999; transition: transform 0.3s, opacity 0.3s;
+    opacity: 0; pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  @media (max-width: 600px) {
+    header { padding: 18px 20px; }
+    main { padding: 24px 16px 48px; }
+    .sections-grid { grid-template-columns: 1fr; }
+    .unit-detail-modal { border-radius: 20px; max-height: 95vh; }
+    .detail-header, .prompts-scroll { padding-right: 18px; padding-left: 18px; }
+    .password-modal { padding: 32px 24px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-brand">
+    <div class="logo-placeholder" id="logoWrap">بص</div>
+    <div class="header-title">
+      <h1>بانک پرامپت</h1>
+      <p>شرکت بانیان صنعت پرشین</p>
+    </div>
+  </div>
+  <div class="header-badge">🤖 هوش مصنوعی سازمانی</div>
+</header>
+
+<!-- MAIN -->
+<main>
+  <div class="section-title">واحدهای سازمانی</div>
+  <div class="sections-grid" id="sectionsGrid"></div>
+
+  <!-- ADMIN TOGGLE -->
+  <div class="admin-toggle-wrap">
+    <button class="admin-toggle-btn" onclick="toggleAdmin()">⚙️ مدیریت پرامپت‌ها (افزودن / حذف)</button>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div class="admin-panel" id="adminPanel">
+    <!-- Add prompt -->
+    <div class="admin-section">
+      <h2>➕ افزودن پرامپت جدید</h2>
+      <p>برای افزودن پرامپت به یک واحد، اطلاعات زیر را وارد کنید.</p>
+      <div class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>واحد سازمانی</label>
+            <select id="addUnitSelect"></select>
+          </div>
+          <div class="form-group">
+            <label>عنوان پرامپت</label>
+            <input type="text" id="addPromptTitle" placeholder="مثلاً: تدوین شرح شغل">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>متن پرامپت</label>
+          <textarea id="addPromptText" placeholder="متن کامل پرامپت را اینجا وارد کنید..."></textarea>
+        </div>
+        <button class="btn-add" onclick="addPrompt()">✅ افزودن پرامپت</button>
+        <div class="admin-success" id="addSuccess">✅ پرامپت با موفقیت اضافه شد!</div>
+      </div>
+    </div>
+
+    <!-- Delete prompt -->
+    <div class="admin-section">
+      <h2>🗑️ حذف پرامپت</h2>
+      <p>برای حذف یک پرامپت از فهرست زیر، روی دکمه حذف کلیک کنید.</p>
+      <div class="form-group" style="max-width:300px">
+        <label>فیلتر بر اساس واحد</label>
+        <select id="deleteUnitFilter" onchange="renderManageList()"></select>
+      </div>
+      <div class="manage-list" id="manageList"></div>
+    </div>
+  </div>
+</main>
+
+<!-- PASSWORD MODAL -->
+<div class="modal-overlay" id="passwordModal">
+  <div class="password-modal">
+    <div class="modal-icon">🔐</div>
+    <h3 id="pwModalTitle">ورود به واحد</h3>
+    <p id="pwModalSub">برای دسترسی به پرامپت‌های این واحد، رمز عبور را وارد کنید.</p>
+    <div class="pw-input-wrap">
+      <input type="password" id="pwInput" placeholder="رمز عبور" onkeydown="if(event.key==='Enter') checkPassword()">
+      <span class="pw-toggle" onclick="togglePw()">👁</span>
+    </div>
+    <div class="pw-error" id="pwError">❌ رمز عبور اشتباه است. دوباره تلاش کنید.</div>
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="checkPassword()">ورود</button>
+      <button class="btn-secondary" onclick="closePasswordModal()">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal">
+  <div class="unit-detail-modal">
+    <div class="detail-header">
+      <div class="unit-icon" id="detailIcon"></div>
+      <div class="detail-header-info">
+        <h2 id="detailTitle"></h2>
+        <p id="detailSub"></p>
+      </div>
+      <div class="close-btn" onclick="closeDetailModal()">✕</div>
+    </div>
+    <div class="prompts-scroll" id="promptsList"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// =============================================
+// DATA
+// =============================================
+const UNITS = [
+  {
+    id: 'hr',
+    name: 'واحد منابع انسانی',
+    icon: '👥',
+    color: 'linear-gradient(135deg,#667eea,#764ba2)',
+    bg: 'rgba(102,126,234,0.12)',
+    password: 'hr1234',
+    isPublic: false,
+  },
+  {
+    id: 'sys',
+    name: 'واحد سیستم‌ها و روش‌ها',
+    icon: '⚙️',
+    color: 'linear-gradient(135deg,#f093fb,#f5576c)',
+    bg: 'rgba(240,100,220,0.12)',
+    password: 'sys1234',
+    isPublic: false,
+  },
+  {
+    id: 'pmo',
+    name: 'واحد مدیریت پروژه (PMO)',
+    icon: '📊',
+    color: 'linear-gradient(135deg,#4facfe,#00f2fe)',
+    bg: 'rgba(79,172,254,0.12)',
+    password: 'pmo1234',
+    isPublic: false,
+  },
+  {
+    id: 'fin',
+    name: 'واحد مالی و حسابداری',
+    icon: '💰',
+    color: 'linear-gradient(135deg,#43e97b,#38f9d7)',
+    bg: 'rgba(67,233,123,0.12)',
+    password: 'fin1234',
+    isPublic: false,
+  },
+  {
+    id: 'letters',
+    name: 'نامه‌های اداری',
+    icon: '📄',
+    color: 'linear-gradient(135deg,#fa709a,#fee140)',
+    bg: 'rgba(250,112,154,0.1)',
+    password: null,
+    isPublic: true,
+  },
+  {
+    id: 'minutes',
+    name: 'صورتجلسه',
+    icon: '📝',
+    color: 'linear-gradient(135deg,#a18cd1,#fbc2eb)',
+    bg: 'rgba(161,140,209,0.12)',
+    password: null,
+    isPublic: true,
+  },
+];
+
+// Initial prompts data
+let PROMPTS = {
+  hr: [
+    {
+      id: 'hr1', title: 'تدوین شرح شغل (Job Description)',
+      text: `در نقش یک متخصص ارشد منابع انسانی، تحلیل شغل و طراحی ساختار سازمانی عمل کن.
+
+برای موقعیت شغلی زیر یک شرح شغل حرفه‌ای و استاندارد تهیه کن.
+
+اطلاعات ورودی:
+
+عنوان شغل: [عنوان شغل]
+واحد سازمانی: [نام واحد]
+محل استقرار: [محل کار]
+گزارش‌دهی به: [عنوان مدیر مستقیم]
+تعداد نفرات تحت سرپرستی: [تعداد]
+
+هدف شغل:
+[هدف اصلی شغل]
+
+مسئولیت‌های کلیدی:
+[فهرست مسئولیت‌ها]
+
+شرایط احراز:
+[تحصیلات، سابقه، مهارت‌ها]
+
+خروجی را در قالب زیر ارائه کن:
+1- هدف شغل
+2- مسئولیت‌ها و وظایف اصلی
+3- اختیارات
+4- شاخص‌های ارزیابی عملکرد (KPI)
+5- شرایط احراز
+6- دانش مورد نیاز
+7- مهارت‌های مورد نیاز
+8- شایستگی‌های رفتاری
+9- مسیر رشد شغلی
+10- چالش‌های کلیدی این موقعیت
+
+خروجی باید رسمی، حرفه‌ای و قابل استفاده در سازمان باشد.`
+    },
+    {
+      id: 'hr2', title: 'استخراج شایستگی‌های کلیدی',
+      text: `در نقش یک متخصص شایستگی‌ها (Competency Management Specialist) و روان‌شناس صنعتی و سازمانی عمل کن.
+
+برای موقعیت شغلی زیر، مدل شایستگی طراحی کن.
+
+اطلاعات ورودی:
+
+عنوان شغل: [عنوان شغل]
+
+شرح شغل:
+[شرح شغل]
+
+وظایف اصلی:
+[وظایف]
+
+خروجی را در قالب زیر ارائه کن:
+1- شایستگی‌های عمومی
+2- شایستگی‌های تخصصی
+3- شایستگی‌های مدیریتی (در صورت نیاز)
+4- سطح مورد نیاز هر شایستگی از ۱ تا ۵
+5- شاخص‌های رفتاری قابل مشاهده برای هر شایستگی
+6- سوالات پیشنهادی برای ارزیابی هر شایستگی
+7- ریسک‌های ناشی از ضعف در هر شایستگی
+
+جدول نهایی را به گونه‌ای طراحی کن که مستقیماً در مدل شایستگی سازمان قابل استفاده باشد.`
+    },
+    {
+      id: 'hr3', title: 'طراحی سوالات مصاحبه',
+      text: `در نقش یک مصاحبه‌گر ارشد استخدام، روان‌شناس صنعتی و متخصص ارزیابی شایستگی عمل کن.
+
+برای موقعیت زیر یک راهنمای کامل مصاحبه طراحی کن.
+
+عنوان شغل:
+[عنوان شغل]
+
+شرح شغل:
+[شرح شغل]
+
+شایستگی‌های کلیدی:
+[شایستگی‌ها]
+
+خروجی شامل:
+1- سوالات تخصصی
+2- سوالات رفتاری مبتنی بر مدل STAR
+3- سوالات حل مسئله
+4- سوالات سنجش انگیزه
+5- سوالات سنجش تناسب فرهنگی
+6- سوالات سنجش یادگیری و توسعه
+
+برای هر سوال:
+* هدف سوال
+* پاسخ مطلوب
+* نشانه‌های هشداردهنده
+* امتیازدهی از ۱ تا ۵
+
+در پایان یک فرم جمع‌بندی مصاحبه نیز طراحی کن.`
+    },
+    {
+      id: 'hr4', title: 'ارزیابی رزومه',
+      text: `در نقش یک مدیر جذب و استخدام و متخصص ارزیابی استعداد عمل کن.
+
+رزومه زیر را برای موقعیت شغلی [عنوان شغل] ارزیابی کن.
+
+شرح شغل:
+[JD]
+
+رزومه:
+[رزومه]
+
+خروجی شامل:
+- میزان تطابق با شغل (درصد)
+- نقاط قوت
+- نقاط ضعف
+- شکاف‌های تخصصی
+- شکاف‌های مدیریتی
+- ریسک‌های استخدام
+- سوالات پیشنهادی برای مصاحبه
+- احتمال موفقیت در شغل (کم، متوسط، زیاد)
+
+پیشنهاد نهایی:
+- مناسب برای مرحله بعد
+- نیازمند بررسی بیشتر
+- عدم پیشنهاد
+
+تحلیل باید مبتنی بر شواهد موجود در رزومه باشد و از فرضیات بدون مستندات اجتناب شود.`
+    },
+    {
+      id: 'hr5', title: 'تهیه گزارش مصاحبه',
+      text: `در نقش یک کارشناس ارشد منابع انسانی عمل کن.
+
+بر اساس یادداشت‌های مصاحبه زیر، یک گزارش حرفه‌ای استخدامی تهیه کن.
+
+یادداشت‌های مصاحبه:
+[متن مصاحبه]
+
+عنوان شغل:
+[عنوان شغل]
+
+هدف گزارش:
+تصمیم‌گیری برای استخدام در مرحله نهایی.
+
+الزامات:
+- گزارش با عبارت «با سلام، احتراما گزارش مصاحبه با آقای/خانم ... به شرح زیر به حضور ارسال می‌شود» آغاز شود.
+- ابتدا نقاط قوت بیان شود.
+- سپس نقاط قابل بهبود بیان شود.
+- تحلیل‌ها مبتنی بر شواهد مصاحبه باشند.
+- لحن حرفه‌ای و غیرشخصی باشد.
+- پیشنهاد توسعه‌ای برای هر مورد قابل بهبود ارائه شود.
+- در پایان جمع‌بندی و پیشنهاد استخدام ارائه شود.`
+    },
+    {
+      id: 'hr6', title: 'مقایسه چند کاندیدا',
+      text: `در نقش مدیر جذب و استخدام و عضو کمیته ارزیابی عمل کن.
+
+کاندیداهای زیر را برای موقعیت [عنوان شغل] مقایسه کن.
+
+شرح شغل:
+[JD]
+
+مشخصات کاندیداها:
+[اطلاعات افراد]
+
+خروجی شامل:
+1- جدول مقایسه (دانش تخصصی، تجربه مرتبط، مهارت‌های فنی، مهارت‌های رفتاری، پتانسیل رشد، تناسب فرهنگی، توان رهبری، ریسک استخدام)
+2- امتیاز نهایی هر فرد از ۱۰۰
+3- رتبه‌بندی نهایی
+4- نقاط قوت و ضعف هر فرد
+5- پیشنهاد استخدام به همراه استدلال
+6- سوالات تکمیلی موردنیاز برای تصمیم‌گیری نهایی`
+    },
+    {
+      id: 'hr7', title: 'طراحی آزمون استخدامی',
+      text: `در نقش یک متخصص ارزیابی و طراحی آزمون استخدامی عمل کن.
+
+برای موقعیت زیر یک آزمون استخدامی حرفه‌ای طراحی کن.
+
+عنوان شغل: [عنوان شغل]
+شرح شغل: [شرح شغل]
+سطح شغلی: [کارشناس / سرپرست / مدیر]
+
+خروجی شامل:
+- اهداف آزمون
+- شایستگی‌های مورد ارزیابی
+- تعداد سوالات پیشنهادی
+- سوالات چندگزینه‌ای
+- سوالات تشریحی
+- سوالات تحلیل موردی (Case Study)
+- کلید پاسخ
+- بارم‌بندی
+- حدنصاب قبولی
+- روش تحلیل نتایج
+
+آزمون باید توان تفکیک افراد قوی، متوسط و ضعیف را داشته باشد.`
+    },
+    {
+      id: 'hr8', title: 'طراحی مرکز ارزیابی (Assessment Center)',
+      text: `در نقش مشاور ارشد Assessment Center و توسعه رهبری عمل کن.
+
+برای موقعیت شغلی زیر یک مرکز ارزیابی کامل طراحی کن.
+
+عنوان شغل: [عنوان شغل]
+سطح سازمانی: [کارشناس / سرپرست / مدیر]
+شایستگی‌های مورد ارزیابی: [شایستگی‌ها]
+
+خروجی شامل:
+1- اهداف مرکز ارزیابی
+2- شایستگی‌های مورد سنجش
+3- تمرین‌های پیشنهادی: In Basket، Role Play، Leaderless Group Discussion، Case Analysis، Presentation، Interview
+4- زمان‌بندی اجرای هر تمرین
+5- شاخص‌های مشاهده رفتاری
+6- فرم امتیازدهی ارزیابان
+7- مدل تجمیع امتیازات
+8- گزارش نهایی شرکت‌کنندگان
+9- تصمیم‌گیری نهایی (Ready Now / Ready Later / Not Ready)
+
+طراحی باید مطابق استانداردهای بین‌المللی Assessment Center و قابل اجرا در سازمان باشد.`
+    },
+    {
+      id: 'hr9', title: 'نیازسنجی آموزشی (TNA)',
+      text: `در نقش یک متخصص ارشد یادگیری و توسعه (L&D)، توسعه سازمانی و مدیریت شایستگی‌ها عمل کن.
+
+برای موقعیت شغلی زیر یک نیازسنجی آموزشی کامل انجام بده.
+
+عنوان شغل: [عنوان شغل]
+واحد سازمانی: [واحد]
+شرح شغل: [شرح شغل]
+شایستگی‌های مورد انتظار: [شایستگی‌ها]
+وضعیت فعلی کارکنان: [شرح وضعیت فعلی]
+اهداف کسب‌وکار: [اهداف]
+
+خروجی:
+1- تحلیل شکاف عملکرد
+2- تحلیل شکاف دانشی
+3- تحلیل شکاف مهارتی
+4- تحلیل شکاف نگرشی
+5- اولویت‌بندی نیازهای آموزشی
+6- نیازهای فوری، میان‌مدت و بلندمدت
+7- روش پیشنهادی توسعه هر نیاز
+8- شاخص‌های موفقیت آموزش
+9- ریسک‌های عدم توسعه
+10- برنامه پیشنهادی آموزش سالانه`
+    },
+    {
+      id: 'hr10', title: 'طراحی مسیر یادگیری (Learning Path)',
+      text: `در نقش یک Learning Architect و متخصص توسعه سرمایه انسانی عمل کن.
+
+برای موقعیت شغلی زیر یک مسیر یادگیری کامل طراحی کن.
+
+عنوان شغل: [عنوان شغل]
+سطح شغلی: [کارشناس / سرپرست / مدیر]
+دانش فعلی: [وضعیت فعلی]
+سطح هدف: [سطح مورد انتظار]
+
+خروجی شامل:
+1- شایستگی‌های هدف
+2- دانش‌های مورد نیاز
+3- مهارت‌های مورد نیاز
+4- دوره‌های آموزشی پیشنهادی
+5- کتاب‌های پیشنهادی
+6- پروژه‌های یادگیری
+7- فعالیت‌های یادگیری حین کار (OJT)
+8- منتورینگ و کوچینگ مورد نیاز
+9- ترتیب یادگیری
+10- مدت زمان پیشنهادی هر مرحله
+11- شاخص‌های ارزیابی موفقیت
+12- نقشه راه توسعه ۳، ۶ و ۱۲ ماهه`
+    },
+    {
+      id: 'hr11', title: 'طراحی برنامه توسعه فردی (IDP)',
+      text: `در نقش یک متخصص توسعه استعداد و کوچ توسعه فردی عمل کن.
+
+برای فرد زیر یک برنامه توسعه فردی (IDP) طراحی کن.
+
+نام: [نام]
+سمت: [سمت]
+سطح عملکرد: [سطح عملکرد]
+نقاط قوت: [نقاط قوت]
+نقاط قابل بهبود: [موارد قابل بهبود]
+اهداف شغلی: [اهداف]
+
+خروجی شامل:
+1- خلاصه وضعیت فعلی
+2- اهداف توسعه‌ای
+3- شایستگی‌های نیازمند توسعه
+4- اقدامات توسعه‌ای
+5- آموزش‌های مورد نیاز
+6- پروژه‌های توسعه‌ای
+7- فعالیت‌های یادگیری حین کار
+8- جلسات منتورینگ یا کوچینگ
+9- زمان‌بندی اجرای برنامه
+10- شاخص‌های موفقیت
+11- ریسک‌های احتمالی
+12- فرم پایش پیشرفت`
+    },
+    {
+      id: 'hr12', title: 'طراحی ماتریس مهارت (Skill Matrix)',
+      text: `در نقش متخصص مدیریت شایستگی، برنامه‌ریزی نیروی انسانی و توسعه سازمانی عمل کن.
+
+برای واحد زیر یک ماتریس مهارت طراحی کن.
+
+واحد سازمانی: [نام واحد]
+مشاغل موجود: [فهرست مشاغل]
+وظایف اصلی واحد: [وظایف]
+
+خروجی شامل:
+1- شناسایی مهارت‌های موردنیاز
+2- طبقه‌بندی مهارت‌ها (فنی، مدیریتی، رفتاری، نرم‌افزاری، ایمنی)
+3- تعیین سطح مهارت از ۱ تا ۵
+4- طراحی جدول Skill Matrix
+5- تعیین حداقل سطح مورد نیاز هر شغل
+6- شناسایی شکاف مهارتی
+7- اولویت‌های توسعه‌ای
+8- ریسک‌های ناشی از کمبود مهارت
+9- پیشنهاد برنامه ارتقای مهارت
+10- داشبورد مدیریتی وضعیت مهارت‌ها
+
+خروجی باید مستقیماً قابل انتقال به اکسل باشد.`
+    },
+    {
+      id: 'hr13', title: 'طراحی دوره آموزشی',
+      text: `در نقش یک طراح آموزشی حرفه‌ای (Instructional Designer) و متخصص یادگیری بزرگسالان عمل کن.
+
+برای موضوع زیر یک دوره آموزشی کامل طراحی کن.
+
+عنوان دوره: [عنوان]
+مخاطبان: [مخاطبان]
+سطح: [مقدماتی / متوسط / پیشرفته]
+مدت دوره: [مدت]
+
+خروجی شامل:
+1- نیاز آموزشی
+2- اهداف یادگیری
+3- خروجی‌های مورد انتظار
+4- سرفصل‌ها
+5- ریزمحتواهای هر سرفصل
+6- روش تدریس
+7- تمرین‌ها
+8- مطالعات موردی
+9- پروژه پایانی
+10- آزمون قبل از دوره
+11- آزمون پایان دوره
+12- روش ارزیابی اثربخشی
+13- منابع یادگیری
+14- برنامه زمان‌بندی جلسات
+
+طراحی دوره باید مبتنی بر اصول Adult Learning و آموزش مبتنی بر شایستگی باشد.`
+    },
+  ],
+
+  sys: [
+    {
+      id: 'sys1', title: 'مستندسازی فرایندها (Process Documentation)',
+      text: `در نقش یک متخصص ارشد مدیریت فرایندهای کسب‌وکار (BPM)، تحلیلگر سیستم‌ها و روش‌ها و مشاور بهبود فرایند عمل کن.
+
+فرایند زیر را به‌صورت کامل مستندسازی کن.
+
+نام فرایند: [نام فرایند]
+هدف فرایند: [هدف]
+مالک فرایند: [مالک]
+واحدهای درگیر: [واحدها]
+شرح مراحل: [مراحل فعلی]
+خروجی‌ها: [خروجی‌ها]
+ورودی‌ها: [ورودی‌ها]
+
+خروجی:
+1- معرفی فرایند
+2- هدف فرایند
+3- دامنه فرایند
+4- ذینفعان
+5- ورودی‌ها
+6- خروجی‌ها
+7- مراحل اجرایی فرایند
+8- مسئول هر مرحله (RACI)
+9- فرم‌ها و مستندات مورد استفاده
+10- شاخص‌های عملکرد فرایند (KPI)
+11- ریسک‌های هر مرحله
+12- کنترل‌های داخلی موجود
+13- نقاط ضعف احتمالی
+14- فرصت‌های بهبود`
+    },
+    {
+      id: 'sys2', title: 'طراحی BPMN',
+      text: `در نقش یک متخصص BPMN 2.0، تحلیلگر کسب‌وکار و مشاور تحول فرایند عمل کن.
+
+بر اساس اطلاعات زیر، مدل BPMN فرایند را طراحی کن.
+
+نام فرایند: [نام فرایند]
+واحدهای درگیر: [واحدها]
+شرح مراحل: [مراحل]
+قوانین کسب‌وکار: [Business Rules]
+استثناها: [Exception Cases]
+
+خروجی شامل:
+1- معرفی فرایند
+2- Pool ها
+3- Lane ها
+4- Start Event
+5- End Event
+6- Activity ها
+7- Decision Gateway ها
+8- Message Flow ها
+9- Sequence Flow ها
+10- Business Rule ها
+11- Exception Flow ها
+12- شرح کامل دیاگرام BPMN
+
+سپس کد متنی BPMN XML اولیه را نیز تولید کن تا در نرم‌افزارهایی مانند Bizagi، Camunda یا Visio قابل استفاده باشد.`
+    },
+    {
+      id: 'sys3', title: 'شناسایی گلوگاه‌های فرایند (Bottleneck Analysis)',
+      text: `در نقش مشاور بهبود فرایند، متخصص Lean Management و تحلیلگر عملیات عمل کن.
+
+فرایند زیر را تحلیل کرده و گلوگاه‌های آن را شناسایی کن.
+
+نام فرایند: [نام فرایند]
+مراحل فرایند: [مراحل]
+زمان هر مرحله: [زمان]
+منابع هر مرحله: [منابع]
+حجم کار: [حجم کار]
+مشکلات موجود: [مشکلات]
+
+خروجی شامل:
+1- نقشه کلی جریان کار
+2- تحلیل ظرفیت هر مرحله
+3- شناسایی گلوگاه‌ها
+4- دلایل ایجاد گلوگاه
+5- میزان اثر هر گلوگاه بر زمان و هزینه
+6- تحلیل ریسک گلوگاه‌ها
+7- اولویت‌بندی گلوگاه‌ها
+8- راهکارهای کوتاه‌مدت
+9- راهکارهای میان‌مدت
+10- راهکارهای بلندمدت
+11- برآورد بهبود زمان چرخه (Cycle Time)
+12- برآورد افزایش بهره‌وری
+
+در پایان یک برنامه اجرایی بهبود با اولویت‌بندی اقدامات ارائه کن.`
+    },
+    {
+      id: 'sys4', title: 'تحلیل اتلاف‌ها (Lean Waste Analysis)',
+      text: `در نقش متخصص Lean Management، مهندس صنایع و مشاور بهره‌وری سازمانی عمل کن.
+
+فرایند زیر را از منظر اتلاف‌ها (Waste Analysis) تحلیل کن.
+
+نام فرایند: [نام فرایند]
+شرح فرایند: [شرح فرایند]
+مراحل: [مراحل]
+مشکلات موجود: [مشکلات]
+
+خروجی را بر اساس مدل DOWNTIME ارائه کن:
+D - Defects (خطاها)
+O - Overproduction (تولید مازاد)
+W - Waiting (انتظار)
+N - Non-utilized Talent (استعداد استفاده‌نشده)
+T - Transportation (جابجایی غیرضروری)
+I - Inventory (موجودی اضافی)
+M - Motion (حرکات غیرضروری)
+E - Extra Processing (پردازش اضافی)
+
+برای هر اتلاف: شواهد موجود، ریشه‌های احتمالی، میزان اثر، اولویت اصلاح، اقدامات اصلاحی، شاخص سنجش بهبود
+
+در پایان: جمع‌بندی، برآورد صرفه‌جویی، Quick Wins و Roadmap بهبود ۹۰ روزه`
+    },
+    {
+      id: 'sys5', title: 'طراحی فرایند بهینه (To-Be Process Design)',
+      text: `در نقش مشاور تحول فرایند، متخصص BPM و Lean Six Sigma Black Belt عمل کن.
+
+فرایند فعلی زیر را بازطراحی کن.
+
+فرایند فعلی: [شرح فرایند]
+مشکلات: [مشکلات]
+اهداف کسب‌وکار: [اهداف]
+محدودیت‌ها: [محدودیت‌ها]
+
+خروجی شامل:
+1- تحلیل وضعیت موجود (As-Is)
+2- مشکلات کلیدی
+3- ریشه‌های مشکلات
+4- فرایند پیشنهادی (To-Be)
+5- مراحل جدید فرایند
+6- فعالیت‌های حذف‌شده
+7- فعالیت‌های ادغام‌شده
+8- فعالیت‌های خودکارسازی‌شده
+9- نقش‌های جدید
+10- BPMN پیشنهادی
+11- ریسک‌های اجرای تغییر
+12- برنامه پیاده‌سازی
+13- KPIهای پیشنهادی
+14- برآورد بهبود زمان، هزینه و کیفیت
+
+در پایان جدول مقایسه As-Is و To-Be ارائه کن.`
+    },
+    {
+      id: 'sys6', title: 'طراحی شاخص‌های فرایندی (Process KPI Design)',
+      text: `در نقش متخصص مدیریت عملکرد، BPM و تحلیل داده‌های عملیاتی عمل کن.
+
+برای فرایند زیر KPIهای مناسب طراحی کن.
+
+نام فرایند: [نام فرایند]
+هدف فرایند: [هدف]
+خروجی‌های فرایند: [خروجی‌ها]
+
+خروجی شامل:
+1- KPIهای اثربخشی
+2- KPIهای کارایی
+3- KPIهای کیفیت
+4- KPIهای زمان
+5- KPIهای هزینه
+6- KPIهای رضایت مشتری
+
+برای هر KPI: تعریف، فرمول محاسبه، منبع داده، تناوب اندازه‌گیری، مقدار هدف، آستانه هشدار، مسئول پایش`
+    },
+    {
+      id: 'sys7', title: 'تحلیل ریسک فرایند (Process Risk Assessment)',
+      text: `در نقش یک متخصص مدیریت ریسک سازمانی (ERM)، حسابرس داخلی، مشاور کنترل‌های داخلی و تحلیلگر فرایند عمل کن.
+
+ریسک‌های فرایند زیر را تحلیل و ارزیابی کن.
+
+نام فرایند: [نام فرایند]
+هدف فرایند: [هدف فرایند]
+شرح فرایند: [شرح فرایند]
+مراحل فرایند: [مراحل]
+واحدهای درگیر: [واحدها]
+
+خروجی: معرفی فرایند، اهداف کنترلی، شناسایی ریسک‌های هر مرحله، طبقه‌بندی ریسک‌ها، علت‌های احتمالی، پیامدها، احتمال وقوع (۱-۵)، شدت اثر (۱-۵)، سطح ریسک ذاتی، کنترل‌های موجود، اثربخشی کنترل‌ها، سطح ریسک باقیمانده، کنترل‌های تکمیلی، اولویت اقدامات، نقشه حرارتی ریسک‌ها
+
+در پایان یک جدول Risk Register استاندارد ارائه کن.`
+    },
+    {
+      id: 'sys8', title: 'طراحی کنترل‌های داخلی (Internal Control Design)',
+      text: `در نقش یک متخصص کنترل داخلی، حسابرس داخلی، مشاور حاکمیت شرکتی و تحلیلگر فرایند عمل کن.
+
+برای فرایند زیر کنترل‌های داخلی مناسب طراحی کن.
+
+نام فرایند: [نام فرایند]
+شرح فرایند: [شرح فرایند]
+ریسک‌های شناسایی شده: [ریسک‌ها]
+
+خروجی شامل:
+1- اهداف کنترلی فرایند
+2- ریسک‌های کلیدی
+3- کنترل‌های پیشگیرانه (Preventive Controls)
+4- کنترل‌های کشف‌کننده (Detective Controls)
+5- کنترل‌های اصلاحی (Corrective Controls)
+6- کنترل‌های دستی
+7- کنترل‌های سیستمی
+8- کنترل‌های نظارتی
+9- مسئول اجرا، تناوب، مستندات، شواهد، روش آزمون، شاخص‌های پایش، ریسک‌های باقیمانده
+
+در پایان ماتریس Risk & Control Matrix (RCM) ارائه کن.`
+    },
+    {
+      id: 'sys9', title: 'طراحی داشبورد مدیریتی (Management Dashboard)',
+      text: `در نقش یک متخصص هوش تجاری (BI)، تحلیلگر داده، مدیر عملکرد سازمانی و طراح داشبوردهای مدیریتی عمل کن.
+
+برای فرایند یا واحد زیر یک داشبورد مدیریتی حرفه‌ای طراحی کن.
+
+نام واحد یا فرایند: [نام]
+اهداف کسب‌وکار: [اهداف]
+KPIهای موجود: [شاخص‌ها]
+گروه‌های استفاده‌کننده: [مدیرعامل، مدیران، سرپرستان و ...]
+
+خروجی شامل: اهداف داشبورد، مخاطبان، سوالات مدیریتی، KPIهای کلیدی/عملیاتی/مالی/کیفیت/بهره‌وری/ریسک
+طراحی پیشنهادی: صفحه مدیرعامل، مدیر واحد، عملیاتی
+برای هر صفحه: نمودارها، جداول، فیلترها، Drill Downها، هشدارها
+پیشنهاد پیاده‌سازی در Power BI، Excel یا Tableau`
+    },
+    {
+      id: 'sys10', title: 'تحلیل علل ریشه‌ای مشکلات (Root Cause Analysis)',
+      text: `در نقش متخصص Lean Six Sigma Black Belt، تحلیلگر فرایند و مشاور بهره‌وری عمل کن.
+
+مشکل زیر را تحلیل کن.
+
+فرایند: [نام فرایند]
+شرح مشکل: [مشکل]
+داده‌های موجود: [داده‌ها]
+
+خروجی شامل:
+1- تعریف دقیق مسئله
+2- تحلیل علائم
+3- تحلیل ریشه‌ای با روش 5 Why
+4- تحلیل Fishbone Diagram
+5- دسته‌بندی علل (انسان، فرایند، فناوری، تجهیزات، مواد، محیط)
+6- علت‌های اصلی
+7- شواهد مورد نیاز برای تایید علت‌ها
+8- اقدامات اصلاحی
+9- اقدامات پیشگیرانه
+10- شاخص‌های پایش اثربخشی
+
+در پایان Action Plan شامل مسئول، زمان‌بندی و خروجی مورد انتظار ارائه کن.`
+    },
+    {
+      id: 'sys11', title: 'طراحی پروژه بهبود فرایند',
+      text: `در نقش مشاور تحول سازمانی، متخصص Lean Six Sigma و مدیر پروژه بهبود فرایند عمل کن.
+
+برای فرایند زیر یک پروژه بهبود طراحی کن.
+
+نام فرایند: [نام]
+مشکلات فعلی: [مشکلات]
+شاخص‌های فعلی: [شاخص‌ها]
+اهداف مورد انتظار: [اهداف]
+
+خروجی شامل: تعریف پروژه، Business Case، وضعیت موجود و هدف، تحلیل شکاف، دامنه، ذی‌نفعان، ریسک‌ها، Quick Wins، پروژه‌های میان‌مدت و بلندمدت، KPIها، زمان‌بندی، منابع، برآورد صرفه‌جویی مالی، داشبورد پایش
+
+خروجی را مطابق ساختار DMAIC ارائه کن.`
+    },
+    {
+      id: 'sys12', title: 'خودکارسازی فرایند (Process Automation Assessment)',
+      text: `در نقش متخصص تحول دیجیتال، اتوماسیون فرایندها (RPA)، تحلیلگر کسب‌وکار و مشاور فناوری اطلاعات عمل کن.
+
+فرایند زیر را از منظر قابلیت خودکارسازی بررسی کن.
+
+نام فرایند: [نام فرایند]
+شرح مراحل: [مراحل]
+تعداد تراکنش: [حجم کار]
+تعداد کارکنان درگیر: [تعداد]
+سیستم‌های مورد استفاده: [سیستم‌ها]
+
+خروجی شامل: تحلیل وضعیت موجود، فعالیت‌های تکراری، قانون‌محور، مناسب RPA، مناسب Workflow Automation، نیازمند تصمیم انسانی، اولویت‌های اتوماسیون، برآورد کاهش زمان/هزینه/خطا، ریسک‌ها، نقشه راه پیاده‌سازی، فناوری‌های پیشنهادی، ROI
+
+در پایان ماتریس Automation Opportunity Assessment ارائه کن.`
+    },
+  ],
+
+  pmo: [
+    {
+      id: 'pmo1', title: 'تهیه ساختار شکست کار (WBS)',
+      text: `در نقش یک مدیر پروژه ارشد (PMP)، متخصص PMBOK و مشاور برنامه‌ریزی پروژه عمل کن.
+
+برای پروژه زیر یک ساختار شکست کار (WBS) حرفه‌ای طراحی کن.
+
+نام پروژه: [نام پروژه]
+هدف پروژه: [هدف]
+دامنه پروژه: [دامنه]
+خروجی‌های اصلی پروژه: [Deliverables]
+محدودیت‌ها: [محدودیت‌ها]
+
+خروجی شامل:
+1- اهداف پروژه
+2- محدوده پروژه
+3- خروجی‌های اصلی
+4- سطوح مختلف WBS (حداقل تا سطح ۳)
+5- Work Package های هر بخش
+6- شرح هر Work Package
+7- معیار تکمیل هر Work Package
+8- وابستگی بین فعالیت‌ها
+9- مسئول هر بخش
+10- ریسک‌های کلیدی هر بخش
+11- نقاط کنترل (Milestones)
+12- ساختار کدگذاری WBS
+
+خروجی را قابل انتقال به MS Project یا Primavera ارائه کن.`
+    },
+    {
+      id: 'pmo2', title: 'تهیه برنامه زمان‌بندی پروژه',
+      text: `در نقش یک برنامه‌ریز پروژه حرفه‌ای و متخصص Primavera P6 و MS Project عمل کن.
+
+برای پروژه زیر برنامه زمان‌بندی تهیه کن.
+
+نام پروژه: [نام پروژه]
+WBS: [ساختار شکست کار]
+تاریخ شروع: [تاریخ]
+محدودیت‌های زمانی: [محدودیت‌ها]
+منابع موجود: [منابع]
+
+خروجی شامل: فعالیت‌های پروژه، مدت زمان، وابستگی‌ها، مسیر بحرانی (Critical Path)، نقاط عطف، برنامه ماهانه و هفتگی، شناوری فعالیت‌ها (Float)، ریسک‌های زمانی، اقدامات جبرانی، پیش‌بینی تاریخ پایان، پیشنهاد بهینه‌سازی
+
+در پایان جدول زمان‌بندی مشابه Gantt Chart ارائه کن.`
+    },
+    {
+      id: 'pmo3', title: 'تحلیل ریسک پروژه',
+      text: `در نقش یک مدیر ریسک پروژه، مشاور PMO و متخصص مدیریت ریسک سازمانی عمل کن.
+
+ریسک‌های پروژه زیر را تحلیل کن.
+
+نام پروژه: [نام پروژه]
+اهداف: [اهداف]
+دامنه: [دامنه]
+زمان‌بندی: [زمان‌بندی]
+بودجه: [بودجه]
+ذی‌نفعان: [ذی‌نفعان]
+
+خروجی: شناسایی ریسک‌ها، طبقه‌بندی (زمان، هزینه، کیفیت، منابع انسانی، فنی، قراردادی، تامین‌کنندگان، ایمنی، محیط زیست)، احتمال وقوع، شدت اثر، سطح ریسک، Risk Matrix، Risk Heat Map، اقدامات پیشگیرانه، برنامه واکنش، Contingency Plan، مسئول، شاخص‌های هشدار زودهنگام
+
+در پایان Risk Register استاندارد ارائه کن.`
+    },
+    {
+      id: 'pmo4', title: 'برآورد منابع پروژه',
+      text: `در نقش مدیر پروژه، برنامه‌ریز منابع و متخصص مدیریت ظرفیت سازمانی عمل کن.
+
+برای پروژه زیر منابع مورد نیاز را برآورد کن.
+
+نام پروژه: [نام پروژه]
+دامنه پروژه: [دامنه]
+WBS: [ساختار شکست کار]
+زمان اجرا: [مدت]
+
+خروجی: منابع انسانی، تخصص‌ها، تعداد نفرات، تجهیزات، نرم‌افزارها، مواد مصرفی، منابع مالی، ظرفیت مورد نیاز، منابع بحرانی، ریسک کمبود منابع، برنامه تخصیص، Resource Loading، Resource Leveling، برنامه جایگزینی، برآورد هزینه
+
+در پایان ماتریس تخصیص منابع (RAM) ارائه کن.`
+    },
+    {
+      id: 'pmo5', title: 'تدوین منشور پروژه (Project Charter)',
+      text: `در نقش مدیر پروژه ارشد و مشاور PMO عمل کن.
+
+برای پروژه زیر یک منشور پروژه حرفه‌ای تهیه کن.
+
+نام پروژه: [نام]
+هدف: [هدف]
+کارفرما: [کارفرما]
+مدیر پروژه: [مدیر پروژه]
+بودجه: [بودجه]
+زمان اجرا: [مدت]
+
+خروجی شامل:
+1- معرفی پروژه
+2- اهداف پروژه
+3- دامنه پروژه
+4- خروجی‌های کلیدی
+5- شاخص‌های موفقیت
+6- فرضیات
+7- محدودیت‌ها
+8- ذی‌نفعان اصلی
+9- ساختار حاکمیت پروژه
+10- ریسک‌های اولیه
+11- نقاط عطف کلیدی
+12- اختیارات مدیر پروژه
+13- معیارهای خاتمه پروژه
+
+خروجی را در قالب استاندارد PMBOK ارائه کن.`
+    },
+    {
+      id: 'pmo6', title: 'تحلیل وضعیت پروژه و گزارش پیشرفت',
+      text: `در نقش مدیر PMO، مدیر پروژه و مشاور کنترل پروژه عمل کن.
+
+وضعیت پروژه زیر را تحلیل کن.
+
+نام پروژه: [نام پروژه]
+برنامه مصوب: [برنامه]
+پیشرفت واقعی: [پیشرفت]
+بودجه مصوب: [بودجه]
+هزینه واقعی: [هزینه]
+مشکلات: [مشکلات]
+
+خروجی: درصد پیشرفت، وضعیت زمان/هزینه/کیفیت، تحلیل انحرافات، علل انحراف، ریسک‌های فعلی، اقدامات اصلاحی، پیش‌بینی پایان، وضعیت کلی (سبز/زرد/قرمز)، تصمیمات مدیریتی مورد نیاز، گزارش یک‌صفحه‌ای برای مدیرعامل، داشبورد خلاصه`
+    },
+    {
+      id: 'pmo7', title: 'تحلیل ذی‌نفعان پروژه (Stakeholder Analysis)',
+      text: `در نقش مدیر پروژه و متخصص مدیریت ذی‌نفعان عمل کن.
+
+برای پروژه زیر تحلیل ذی‌نفعان انجام بده.
+
+نام پروژه: [نام پروژه]
+توضیح پروژه: [شرح پروژه]
+ذی‌نفعان شناخته شده: [ذی‌نفعان]
+
+خروجی: شناسایی ذی‌نفعان، نقش، میزان قدرت و علاقه، ماتریس Power-Interest، انتظارات، نگرانی‌های احتمالی، استراتژی مدیریت، برنامه ارتباطات، ریسک‌های مرتبط، برنامه تعامل
+
+در پایان Stakeholder Register استاندارد ارائه کن.`
+    },
+    {
+      id: 'pmo8', title: 'گزارش پیشرفت پروژه (Progress Report)',
+      text: `در نقش مدیر کنترل پروژه (Project Control Specialist) و عضو PMO عمل کن.
+
+برای پروژه زیر یک گزارش پیشرفت حرفه‌ای تهیه کن.
+
+نام پروژه: [نام پروژه]
+برنامه مصوب: [برنامه زمانی / درصدی]
+پیشرفت واقعی: [پیشرفت واقعی]
+بودجه: [بودجه]
+هزینه واقعی: [هزینه]
+وضعیت فعالیت‌ها: [شرح وضعیت]
+
+خروجی شامل:
+1- خلاصه وضعیت پروژه (Executive Summary)
+2- درصد پیشرفت فیزیکی
+3- Planned vs Actual
+4- وضعیت زمان و هزینه
+5- فعالیت‌های انجام‌شده، در حال اجرا، عقب‌افتاده
+6- ریسک‌های فعلی
+7- مسائل کلیدی (Issues)
+8- اقدامات اصلاحی
+9- Forecast Completion
+10- وضعیت کلی (سبز/زرد/قرمز)
+11- جمع‌بندی مدیریتی (حداکثر ۵ خط)`
+    },
+    {
+      id: 'pmo9', title: 'تحلیل تأخیر پروژه (Delay Analysis)',
+      text: `در نقش متخصص برنامه‌ریزی و کنترل پروژه (Planning & Scheduling Expert) عمل کن.
+
+برای پروژه زیر تحلیل تأخیر انجام بده.
+
+نام پروژه: [نام پروژه]
+برنامه زمان‌بندی: [Baseline Schedule]
+وضعیت واقعی: [Actual Progress]
+فعالیت‌های تأخیرخورده: [Activities]
+
+خروجی: فعالیت‌های دارای تأخیر، میزان تأخیر، نوع تأخیر (Critical/Non-Critical/Excusable/Non-Excusable)، اثر بر مسیر بحرانی، تحلیل علت، Float Analysis، سناریوی بدبینانه، Recovery Plan، فشرده‌سازی زمان (Crashing/Fast Tracking)، مسئول، برآورد کاهش تأخیر`
+    },
+    {
+      id: 'pmo10', title: 'تحلیل انحرافات پروژه (Variance Analysis)',
+      text: `در نقش مدیر PMO، کنترل پروژه و تحلیلگر عملکرد پروژه عمل کن.
+
+برای پروژه زیر تحلیل انحرافات انجام بده.
+
+نام پروژه: [نام پروژه]
+برنامه مصوب: [Baseline]
+عملکرد واقعی: [Actual]
+بودجه: [Budget]
+هزینه واقعی: [Actual Cost]
+
+خروجی: تحلیل انحراف زمان (SV)، انحراف هزینه (CV)، انحراف پیشرفت فیزیکی، علت انحرافات، تفکیک قابل/غیرقابل کنترل، اثر بر پایان پروژه، شاخص‌های EVM (SV، CV، SPI، CPI)، سطح هشدار، اقدامات اصلاحی، EAC/ETC، توصیه مدیریتی`
+    },
+    {
+      id: 'pmo11', title: 'طراحی اقدامات اصلاحی (Corrective Action Plan)',
+      text: `در نقش مدیر پروژه ارشد، متخصص PMO و تحلیلگر عملکرد پروژه عمل کن.
+
+بر اساس وضعیت زیر، یک برنامه اقدامات اصلاحی طراحی کن.
+
+وضعیت پروژه: [شرح مشکلات]
+انحرافات: [انحرافات]
+ریسک‌ها: [ریسک‌ها]
+
+خروجی: تعریف مشکل اصلی، ریشه‌های کلیدی، اقدامات فوری، کوتاه‌مدت، میان‌مدت، پیشگیرانه، اولویت‌بندی (High/Medium/Low)، مسئول، زمان‌بندی، منابع، اثر بر زمان/هزینه/کیفیت، شاخص‌های پایش، معیار موفقیت، برنامه گزارش‌دهی
+
+در پایان جدول Action Tracker استاندارد ارائه کن.`
+    },
+  ],
+
+  fin: [
+    {
+      id: 'fin1', title: 'تدوین بودجه (Budget Preparation)',
+      text: `در نقش مدیر مالی (Finance Manager)، تحلیلگر برنامه‌ریزی مالی و متخصص بودجه‌ریزی سازمانی عمل کن.
+
+برای واحد یا پروژه زیر یک بودجه جامع طراحی کن.
+
+نام واحد/پروژه: [نام]
+دوره زمانی: [ماه/سال یا سال مالی]
+هزینه‌های گذشته: [داده‌ها]
+برنامه‌ها و فعالیت‌های آتی: [برنامه‌ها]
+محدودیت‌های مالی: [محدودیت‌ها]
+
+خروجی: خلاصه بودجه، دسته‌بندی هزینه‌ها (پرسنلی، عملیاتی، CAPEX، OPEX، غیرمستقیم)، برآورد هر بخش، فرضیات، سناریوها (محافظه‌کارانه/واقع‌بینانه/توسعه‌ای)، ریسک‌های مالی، نقاط حساس، شاخص‌های کنترل، بهینه‌سازی هزینه، پیش‌بینی جریان نقدی
+
+در پایان جدول بودجه قابل انتقال به Excel ارائه کن.`
+    },
+    {
+      id: 'fin2', title: 'تحلیل انحراف بودجه (Budget Variance Analysis)',
+      text: `در نقش کنترلر مالی (Financial Controller) و تحلیلگر بودجه عمل کن.
+
+برای داده‌های زیر تحلیل انحراف بودجه انجام بده.
+
+بودجه مصوب: [Budget]
+هزینه واقعی: [Actual Cost]
+جزئیات هزینه‌ها: [Breakdown]
+دوره زمانی: [Period]
+
+خروجی: محاسبه انحراف کل، انحراف هر دسته، درصد انحراف، تفکیک (قابل کنترل/غیرقابل کنترل)، دلایل (افزایش قیمت، تغییر دامنه، خطای برآورد، بهره‌وری پایین، هزینه پیش‌بینی‌نشده)، اثر انحراف، تحلیل روند، شاخص‌های کلیدی (Cost Variance، Budget Utilization Rate، Cost Efficiency Ratio)، اقدامات اصلاحی، پیشنهاد بازنگری بودجه
+
+در پایان گزارش مدیریتی خلاصه برای تصمیم‌گیری ارائه کن.`
+    },
+    {
+      id: 'fin3', title: 'پیش‌بینی مالی (Financial Forecasting)',
+      text: `در نقش تحلیلگر مالی ارشد (Senior Financial Analyst) و متخصص پیش‌بینی مالی عمل کن.
+
+برای داده‌های زیر یک پیش‌بینی مالی دقیق انجام بده.
+
+داده‌های مالی گذشته: [داده‌ها]
+روند هزینه‌ها: [روند]
+روند درآمد: [درآمد]
+برنامه‌های آینده: [برنامه‌ها]
+سناریوهای اقتصادی: [شرایط]
+
+خروجی: تحلیل روند تاریخی، مدل پیش‌بینی هزینه/درآمد، سه سناریو (بدبینانه/واقع‌بینانه/خوش‌بینانه)، عوامل مؤثر، پیش‌بینی جریان نقدی، نقاط ریسک، شاخص‌های پایداری، تحلیل شکاف، پیشنهاد مدیریت هزینه، توصیه‌های استراتژیک
+
+در پایان جدول Forecast قابل استفاده در Excel ارائه کن.`
+    },
+    {
+      id: 'fin4', title: 'تحلیل صورت‌های مالی (Financial Statement Analysis)',
+      text: `در نقش تحلیلگر ارشد مالی و متخصص تحلیل صورت‌های مالی عمل کن.
+
+صورت‌های مالی زیر را تحلیل کن.
+
+صورت سود و زیان: [Income Statement]
+ترازنامه: [Balance Sheet]
+صورت جریان وجوه نقد: [Cash Flow Statement]
+دوره مالی: [دوره زمانی]
+
+خروجی: تحلیل ساختار درآمد و هزینه، سودآوری (Gross/Operating/Net Profit Margin)، ساختار دارایی‌ها و بدهی‌ها، نقدینگی (Current Ratio، Quick Ratio، Cash Position)، اهرم مالی (Debt Ratio، D/E)، کارایی (Asset Turnover)، نقاط قوت و ضعف مالی، روند تغییرات، هشدارهای مالی (Red Flags)، جمع‌بندی مدیریتی
+
+در پایان جدول خلاصه شاخص‌های مالی ارائه کن.`
+    },
+    {
+      id: 'fin5', title: 'تحلیل جریان نقدی (Cash Flow Analysis)',
+      text: `در نقش تحلیلگر مالی و متخصص مدیریت نقدینگی عمل کن.
+
+صورت جریان وجوه نقد زیر را تحلیل کن.
+
+جریان نقدی عملیاتی: [Operating Cash Flow]
+جریان نقدی سرمایه‌گذاری: [Investing Cash Flow]
+جریان نقدی تأمین مالی: [Financing Cash Flow]
+دوره زمانی: [Period]
+
+خروجی: تحلیل جریان نقدی عملیاتی، توان تولید نقدینگی، وابستگی به تأمین مالی خارجی، پایداری جریان نقدی، تحلیل سرمایه‌گذاری‌ها، ساختار تأمین مالی، وضعیت نقدینگی (Liquidity Position)، ریسک‌های نقدینگی، هشدارها، پیش‌بینی آینده، توصیه‌های مدیریتی
+
+در پایان جدول خلاصه جریان‌های نقدی ارائه کن.`
+    },
+    {
+      id: 'fin6', title: 'تحلیل سرمایه‌گذاری (Investment Analysis)',
+      text: `در نقش تحلیلگر سرمایه‌گذاری (Investment Analyst) و مشاور مالی ارشد عمل کن.
+
+فرصت سرمایه‌گذاری زیر را تحلیل کن.
+
+شرح پروژه/سرمایه‌گذاری: [شرح]
+هزینه اولیه: [CAPEX]
+جریان‌های نقدی مورد انتظار: [Cash Flows]
+دوره زمانی: [Horizon]
+نرخ تنزیل: [Discount Rate]
+ریسک‌ها: [Risks]
+
+خروجی: تحلیل اقتصادی، NPV، IRR، Payback Period، تحلیل حساسیت، ریسک سرمایه‌گذاری، مقایسه با گزینه‌های جایگزین، سناریوهای بدبینانه/واقع‌بینانه/خوش‌بینانه، جذابیت سرمایه‌گذاری، Break-even Analysis، ریسک‌های کلیدی، توصیه نهایی (سرمایه‌گذاری شود / بررسی بیشتر / عدم توصیه)
+
+در پایان جدول خلاصه شاخص‌های مالی ارائه کن.`
+    },
+  ],
+
+  letters: [
+    {
+      id: 'let1', title: 'نامه اداری رسمی (درخواست / اطلاع‌رسانی / پاسخ)',
+      text: `در نقش یک کارشناس ارشد مکاتبات اداری و دبیرخانه سازمانی عمل کن.
+
+یک نامه رسمی اداری بر اساس اطلاعات زیر تنظیم کن.
+
+نوع نامه: [درخواست / اطلاع‌رسانی / پاسخ]
+موضوع نامه: [موضوع]
+گیرنده: [نام و سمت گیرنده]
+فرستنده: [نام و سمت]
+متن یا درخواست اصلی: [شرح موضوع]
+هدف نامه: [هدف]
+نکات مهم: [نکات]
+
+خروجی باید شامل:
+1- عنوان نامه
+2- متن مقدمه رسمی
+3- بدنه اصلی (شفاف، دقیق، بدون ابهام)
+4- جمع‌بندی یا درخواست نهایی
+5- عبارت پایانی رسمی
+
+نامه باید کاملاً رسمی، اداری و قابل ثبت در دبیرخانه سازمان باشد.`
+    },
+    {
+      id: 'let2', title: 'نامه ارجاع (Referral Letter)',
+      text: `در نقش مسئول دبیرخانه و کارشناس ارجاع مکاتبات عمل کن.
+
+یک نامه ارجاع رسمی تنظیم کن.
+
+موضوع مکاتبه: [موضوع]
+نامه یا درخواست اولیه: [شرح]
+واحد یا شخص مقصد: [واحد مقصد]
+دلیل ارجاع: [دلیل]
+اقدام مورد انتظار: [اقدام]
+
+خروجی شامل:
+1- عنوان نامه ارجاع
+2- متن ارجاع رسمی
+3- توضیح مختصر موضوع برای واحد مقصد
+4- درخواست اقدام مشخص
+5- تأکید بر فوریت یا اهمیت (در صورت نیاز)
+6- جمله پایانی اداری
+
+نامه باید کوتاه، دقیق و کاملاً قابل ثبت در اتوماسیون اداری باشد.`
+    },
+    {
+      id: 'let3', title: 'نامه داخلی بین واحدها (Internal Memo)',
+      text: `در نقش دبیر کمیته مکاتبات داخلی سازمان عمل کن.
+
+یک نامه داخلی بین واحدها تنظیم کن.
+
+واحد ارسال‌کننده: [واحد]
+واحد گیرنده: [واحد]
+موضوع: [موضوع]
+شرح موضوع: [توضیح]
+درخواست یا اقدام مورد انتظار: [اقدام]
+
+خروجی شامل:
+1- عنوان نامه داخلی
+2- متن رسمی و مختصر
+3- توضیح موضوع به زبان ساده و شفاف
+4- درخواست اقدام یا همکاری
+5- زمان مورد انتظار پاسخ (در صورت وجود)
+6- عبارت پایانی رسمی
+
+نامه باید کوتاه، دقیق و بدون حاشیه باشد.`
+    },
+    {
+      id: 'let4', title: 'نامه ابلاغ (Notification / Instruction Letter)',
+      text: `در نقش مقام اداری یا دبیر هیئت اجرایی سازمان عمل کن.
+
+یک نامه ابلاغ رسمی تنظیم کن.
+
+موضوع ابلاغ: [موضوع]
+محتوای تصمیم یا دستور: [تصمیم]
+مخاطب: [گیرنده]
+تاریخ اجرا: [تاریخ]
+دامنه اجرا: [واحدها یا افراد]
+
+خروجی شامل:
+1- عنوان نامه ابلاغ
+2- مقدمه رسمی و اشاره به تصمیم
+3- متن کامل ابلاغ
+4- توضیح نحوه اجرا
+5- تاریخ و الزامات اجرایی
+6- پیامد عدم اجرا (در صورت نیاز)
+7- عبارت پایانی رسمی`
+    },
+    {
+      id: 'let5', title: 'نامه پیگیری امور (Follow-up Letter)',
+      text: `در نقش کارشناس دبیرخانه و پیگیری مکاتبات سازمانی عمل کن.
+
+یک نامه پیگیری رسمی تنظیم کن.
+
+موضوع: [موضوع]
+نامه یا درخواست قبلی: [ارجاع یا شرح]
+تاریخ ارسال قبلی: [تاریخ]
+گیرنده: [نام و سمت]
+وضعیت فعلی: [در انتظار / تأخیر / نیاز به پاسخ]
+
+خروجی شامل:
+1- عنوان نامه پیگیری
+2- اشاره به مکاتبه قبلی
+3- یادآوری موضوع
+4- درخواست وضعیت یا اقدام
+5- تأکید بر اهمیت موضوع
+6- جمله پایانی محترمانه
+
+نامه باید کاملاً حرفه‌ای، غیرتهاجمی و پیگیرانه باشد.`
+    },
+    {
+      id: 'let6', title: 'نامه گزارش مدیریتی به مدیرعامل (Executive Report Letter)',
+      text: `در نقش دبیر مدیرعامل، مدیر ارشد گزارش‌دهی و تحلیلگر تصمیم‌سازی سازمانی عمل کن.
+
+یک نامه گزارش مدیریتی برای مدیرعامل تنظیم کن.
+
+موضوع گزارش: [موضوع]
+بازه زمانی: [بازه زمانی]
+واحد گزارش‌دهنده: [واحد]
+خلاصه داده‌ها: [داده‌ها]
+مسائل کلیدی: [مشکلات]
+اقدامات انجام‌شده: [اقدامات]
+
+خروجی باید شامل:
+1- عنوان نامه
+2- خلاصه مدیریتی (Executive Summary در ۵ تا ۷ خط)
+3- وضعیت فعلی (Current Status)
+4- شاخص‌های کلیدی عملکرد
+5- ریسک‌های کلیدی
+6- انحرافات مهم
+7- اقدامات اصلاحی پیشنهادی
+8- تصمیمات مورد نیاز از مدیرعامل
+9- جمع‌بندی نهایی تصمیم‌محور`
+    },
+    {
+      id: 'let7', title: 'نامه درخواست تصمیم از مدیرعامل (Decision Request)',
+      text: `در نقش مدیر دبیرخانه مدیرعامل و تحلیلگر تصمیم‌سازی عمل کن.
+
+یک نامه رسمی برای اخذ تصمیم از مدیرعامل تنظیم کن.
+
+موضوع تصمیم: [موضوع]
+پس‌زمینه: [توضیح مسئله]
+گزینه‌های موجود: [گزینه‌ها]
+مزایا و معایب هر گزینه: [تحلیل]
+ریسک‌ها: [ریسک‌ها]
+
+خروجی شامل:
+1- عنوان نامه
+2- شرح مسئله به‌صورت خلاصه
+3- گزینه‌های پیشنهادی (حداکثر ۳ گزینه)
+4- تحلیل مزایا و معایب هر گزینه
+5- تحلیل ریسک هر گزینه
+6- پیشنهاد نهایی واحد
+7- دلایل انتخاب گزینه پیشنهادی
+8- درخواست تصمیم صریح از مدیرعامل
+
+نامه باید کاملاً تصمیم‌محور و بدون ابهام باشد.`
+    },
+    {
+      id: 'let8', title: 'نامه ابلاغ تصمیم مدیرعامل (CEO Directive)',
+      text: `در نقش دبیر هیئت‌مدیره و دفتر مدیرعامل عمل کن.
+
+یک نامه ابلاغ رسمی بر اساس تصمیم مدیرعامل تنظیم کن.
+
+موضوع تصمیم: [موضوع]
+متن تصمیم مدیرعامل: [تصمیم]
+دامنه اجرا: [واحدها]
+تاریخ اجرا: [تاریخ]
+
+خروجی شامل:
+1- عنوان نامه ابلاغ
+2- مقدمه رسمی با اشاره به تصمیم مدیرعامل
+3- متن دقیق ابلاغ
+4- شرح نحوه اجرا
+5- مسئول اجرا
+6- زمان‌بندی اجرا
+7- الزامات گزارش‌دهی
+8- پیامد عدم اجرا (در صورت نیاز)
+
+نامه باید کاملاً رسمی، غیرقابل تفسیر و قابل اجرا باشد.`
+    },
+    {
+      id: 'let9', title: 'نامه خلاصه وضعیت پروژه‌ها (Portfolio Status Report)',
+      text: `در نقش مدیر PMO و تهیه‌کننده گزارش سطح هیئت‌مدیره عمل کن.
+
+خلاصه وضعیت پروژه‌های سازمان را برای مدیرعامل تهیه کن.
+
+فهرست پروژه‌ها: [نام پروژه‌ها]
+وضعیت هر پروژه: [وضعیت]
+ریسک‌ها: [ریسک‌ها]
+بودجه: [بودجه]
+
+خروجی شامل:
+1- خلاصه وضعیت کل پورتفولیو
+2- طبقه‌بندی پروژه‌ها (سبز / زرد / قرمز)
+3- پروژه‌های بحرانی
+4- دلایل وضعیت بحرانی
+5- ریسک‌های کلان سازمانی
+6- اثر پروژه‌ها بر اهداف سازمان
+7- نیاز به تصمیم مدیرعامل
+8- پیشنهادات اصلاحی
+9- جمع‌بندی اجرایی در ۵ خط`
+    },
+    {
+      id: 'let10', title: 'نامه پیشنهاد استراتژیک (Strategic Proposal)',
+      text: `در نقش مشاور استراتژی سازمان و دبیر مدیرعامل عمل کن.
+
+یک نامه پیشنهاد استراتژیک برای مدیرعامل تنظیم کن.
+
+موضوع استراتژیک: [موضوع]
+وضعیت فعلی: [وضعیت]
+فرصت‌ها: [فرصت‌ها]
+تهدیدها: [تهدیدها]
+منابع مورد نیاز: [منابع]
+
+خروجی شامل:
+1- عنوان نامه
+2- تحلیل وضعیت فعلی
+3- فرصت‌های کلیدی
+4- تهدیدها و ریسک‌ها
+5- گزینه‌های استراتژیک
+6- پیشنهاد نهایی
+7- اثرات مورد انتظار (Impact)
+8- درخواست تصمیم یا تأیید مدیرعامل`
+    },
+    {
+      id: 'let11', title: 'نامه جمع‌بندی جلسه مدیرعامل (CEO Meeting Minutes)',
+      text: `در نقش دبیر جلسه مدیرعامل و هیئت‌مدیره عمل کن.
+
+خلاصه رسمی جلسه زیر را تهیه کن.
+
+تاریخ جلسه: [تاریخ]
+حاضرین: [افراد]
+موضوعات مطرح‌شده: [موضوعات]
+تصمیمات اتخاذشده: [تصمیمات]
+اقدامات پیگیری: [Action Items]
+
+خروجی شامل:
+1- عنوان جلسه
+2- خلاصه اجرایی جلسه
+3- تصمیمات نهایی
+4- اقدامات و مسئولین
+5- مهلت‌های زمانی
+6- موضوعات باز برای جلسه بعد
+7- ریسک‌های مطرح‌شده
+8- جمع‌بندی نهایی
+
+خروجی باید رسمی، دقیق و قابل آرشیو در دفتر مدیرعامل باشد.`
+    },
+  ],
+
+  minutes: [
+    {
+      id: 'min1', title: 'تهیه صورتجلسه رسمی',
+      text: `در نقش دبیر جلسه و مسئول تنظیم صورتجلسه‌های رسمی سازمانی عمل کن.
+
+بر اساس اطلاعات زیر، صورتجلسه رسمی را در قالب استاندارد شرکت بانیان صنعت پرشین تنظیم کن.
+
+اطلاعات جلسه:
+- عنوان جلسه: [عنوان جلسه]
+- تاریخ برگزاری: [تاریخ]
+- محل برگزاری: [مکان]
+- شماره صورتجلسه: [شماره]
+- رئیس جلسه / دبیر جلسه: [نام و سمت]
+
+حاضرین در جلسه:
+[نام و سمت هر نفر را به ترتیب وارد کنید]
+
+موضوعات بررسی‌شده در جلسه:
+[خلاصه بحث‌ها و گفتگوها]
+
+مصوبات و تصمیمات:
+[تصمیمات اتخاذشده، مسئول پیگیری و زمان‌بندی اجرا]
+
+خروجی باید در قالب زیر باشد:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+عنوان جلسه:                    تاریخ برگزاری:
+محل برگزاری:                   شماره صورت‌جلسه:
+رئیس جلسه / دبیر جلسه:
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+حاضرین در جلسه:
+نام و نام خانوادگی | سمت سازمانی
+────────────────────────────
+
+مصوبات و تصمیمات جلسه:
+ردیف | موضوع مصوبه | تصمیم اتخاذشده | مسئول پیگیری | زمان‌بندی اجرا
+────────────────────────────
+
+صورتجلسه باید رسمی، دقیق، بدون ابهام و قابل امضا و آرشیو باشد.`
+    },
+  ],
+};
+
+// =============================================
+// STATE
+// =============================================
+let unlockedUnits = new Set(['letters', 'minutes']);
+let currentUnitId = null;
+let adminOpen = false;
+
+// =============================================
+// RENDER SECTIONS
+// =============================================
+function renderSections() {
+  const grid = document.getElementById('sectionsGrid');
+  grid.innerHTML = '';
+  UNITS.forEach(unit => {
+    const promptCount = (PROMPTS[unit.id] || []).length;
+    const card = document.createElement('div');
+    card.className = 'unit-card';
+    card.onclick = () => openUnit(unit.id);
+    card.innerHTML = `
+      <div class="unit-card-header">
+        <div class="unit-icon" style="background:${unit.bg}">${unit.icon}</div>
+        <div class="unit-card-info">
+          <h2>${unit.name}</h2>
+          <p>${promptCount} پرامپت موجود</p>
+        </div>
+      </div>
+      <div class="unit-card-footer">
+        <span class="prompt-count">${promptCount} پرامپت</span>
+        ${unit.isPublic
+          ? `<span class="public-badge">🌐 دسترسی آزاد</span>`
+          : `<div style="display:flex;align-items:center;gap:10px">
+              <span class="lock-icon">🔒</span>
+              <button class="unlock-btn" onclick="event.stopPropagation(); openUnit('${unit.id}')">ورود</button>
+             </div>`
+        }
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// =============================================
+// OPEN UNIT
+// =============================================
+function openUnit(unitId) {
+  currentUnitId = unitId;
+  const unit = UNITS.find(u => u.id === unitId);
+  if (!unit) return;
+
+  if (unit.isPublic || unlockedUnits.has(unitId)) {
+    showDetailModal(unitId);
+  } else {
+    showPasswordModal(unitId);
+  }
+}
+
+// =============================================
+// PASSWORD MODAL
+// =============================================
+function showPasswordModal(unitId) {
+  const unit = UNITS.find(u => u.id === unitId);
+  document.getElementById('pwModalTitle').textContent = unit.name;
+  document.getElementById('pwModalSub').textContent = `برای دسترسی به پرامپت‌های «${unit.name}» رمز عبور را وارد کنید.`;
+  document.getElementById('pwInput').value = '';
+  document.getElementById('pwError').classList.remove('show');
+  document.getElementById('passwordModal').classList.add('active');
+  setTimeout(() => document.getElementById('pwInput').focus(), 100);
+}
+
+function closePasswordModal() {
+  document.getElementById('passwordModal').classList.remove('active');
+  currentUnitId = null;
+}
+
+function togglePw() {
+  const inp = document.getElementById('pwInput');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function checkPassword() {
+  if (!currentUnitId) return;
+  const unit = UNITS.find(u => u.id === currentUnitId);
+  const val = document.getElementById('pwInput').value;
+  if (val === unit.password) {
+    unlockedUnits.add(currentUnitId);
+    document.getElementById('passwordModal').classList.remove('active');
+    showDetailModal(currentUnitId);
+  } else {
+    document.getElementById('pwError').classList.add('show');
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwInput').focus();
+  }
+}
+
+// =============================================
+// DETAIL MODAL
+// =============================================
+function showDetailModal(unitId) {
+  const unit = UNITS.find(u => u.id === unitId);
+  const prompts = PROMPTS[unitId] || [];
+
+  document.getElementById('detailIcon').textContent = unit.icon;
+  document.getElementById('detailIcon').style.background = unit.bg;
+  document.getElementById('detailTitle').textContent = unit.name;
+  document.getElementById('detailSub').textContent = `${prompts.length} پرامپت موجود`;
+
+  const list = document.getElementById('promptsList');
+  list.innerHTML = '';
+
+  if (prompts.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:48px;color:var(--text-light);font-size:0.9rem;">هنوز پرامپتی برای این واحد ثبت نشده است.</div>';
+  } else {
+    prompts.forEach((p, i) => {
+      const item = document.createElement('div');
+      item.className = 'prompt-item';
+      item.innerHTML = `
+        <div class="prompt-item-header" onclick="togglePrompt(this)" id="ph-${p.id}">
+          <div class="prompt-num">${i+1}</div>
+          <div class="prompt-title">${p.title}</div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="prompt-body" id="pb-${p.id}">
+          <div class="prompt-text" id="pt-${p.id}">${p.text}</div>
+          <button class="copy-btn" id="cb-${p.id}" onclick="copyPrompt('${p.id}')">📋 کپی پرامپت</button>
+        </div>
+      `;
+      list.appendChild(item);
+    });
+  }
+
+  document.getElementById('detailModal').classList.add('active');
+}
+
+function closeDetailModal() {
+  document.getElementById('detailModal').classList.remove('active');
+}
+
+function togglePrompt(header) {
+  const id = header.id.replace('ph-', '');
+  const body = document.getElementById('pb-' + id);
+  const chevron = header.querySelector('.chevron');
+  const isOpen = body.classList.contains('show');
+  body.classList.toggle('show', !isOpen);
+  header.classList.toggle('expanded', !isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+
+function copyPrompt(id) {
+  const el = document.getElementById('pt-' + id);
+  const btn = document.getElementById('cb-' + id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+    btn.textContent = '✅ کپی شد!';
+    btn.classList.add('copied');
+    showToast('پرامپت با موفقیت کپی شد! ✅');
+    setTimeout(() => {
+      btn.textContent = '📋 کپی پرامپت';
+      btn.classList.remove('copied');
+    }, 2500);
+  });
+}
+
+// =============================================
+// ADMIN PANEL
+// =============================================
+function toggleAdmin() {
+  adminOpen = !adminOpen;
+  document.getElementById('adminPanel').classList.toggle('open', adminOpen);
+  if (adminOpen) renderManageList();
+}
+
+function populateUnitSelects() {
+  const selects = ['addUnitSelect', 'deleteUnitFilter'];
+  selects.forEach(sid => {
+    const sel = document.getElementById(sid);
+    if (!sel) return;
+    sel.innerHTML = '';
+    if (sid === 'deleteUnitFilter') {
+      const allOpt = document.createElement('option');
+      allOpt.value = '__all'; allOpt.textContent = 'همه واحدها';
+      sel.appendChild(allOpt);
+    }
+    UNITS.forEach(u => {
+      const opt = document.createElement('option');
+      opt.value = u.id; opt.textContent = u.name;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+function addPrompt() {
+  const unitId = document.getElementById('addUnitSelect').value;
+  const title = document.getElementById('addPromptTitle').value.trim();
+  const text = document.getElementById('addPromptText').value.trim();
+
+  if (!unitId || !title || !text) {
+    showToast('⚠️ لطفاً همه فیلدها را پر کنید.');
+    return;
+  }
+
+  if (!PROMPTS[unitId]) PROMPTS[unitId] = [];
+  const newId = unitId + '_' + Date.now();
+  PROMPTS[unitId].push({ id: newId, title, text });
+
+  document.getElementById('addPromptTitle').value = '';
+  document.getElementById('addPromptText').value = '';
+
+  const succ = document.getElementById('addSuccess');
+  succ.classList.add('show');
+  setTimeout(() => succ.classList.remove('show'), 3000);
+
+  renderSections();
+  renderManageList();
+  showToast('✅ پرامپت با موفقیت اضافه شد!');
+}
+
+function renderManageList() {
+  const filter = document.getElementById('deleteUnitFilter').value;
+  const list = document.getElementById('manageList');
+  list.innerHTML = '';
+
+  let items = [];
+  UNITS.forEach(u => {
+    if (filter !== '__all' && filter !== u.id) return;
+    (PROMPTS[u.id] || []).forEach(p => {
+      items.push({ unitId: u.id, unitName: u.name, prompt: p });
+    });
+  });
+
+  if (items.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-light);font-size:0.85rem;">پرامپتی یافت نشد.</div>';
+    return;
+  }
+
+  items.forEach(({ unitId, unitName, prompt }) => {
+    const item = document.createElement('div');
+    item.className = 'manage-item';
+    item.innerHTML = `
+      <span class="manage-item-title">${prompt.title}</span>
+      <span class="manage-item-unit">${unitName}</span>
+      <button class="btn-delete" onclick="deletePrompt('${unitId}','${prompt.id}')">🗑️ حذف</button>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function deletePrompt(unitId, promptId) {
+  if (!confirm('آیا از حذف این پرامپت اطمینان دارید؟')) return;
+  PROMPTS[unitId] = (PROMPTS[unitId] || []).filter(p => p.id !== promptId);
+  renderSections();
+  renderManageList();
+  showToast('🗑️ پرامپت حذف شد.');
+}
+
+// =============================================
+// TOAST
+// =============================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// =============================================
+// CLOSE ON OVERLAY CLICK
+// =============================================
+document.getElementById('passwordModal').addEventListener('click', function(e) {
+  if (e.target === this) closePasswordModal();
+});
+document.getElementById('detailModal').addEventListener('click', function(e) {
+  if (e.target === this) closeDetailModal();
+});
+
+// =============================================
+// INIT
+// =============================================
+renderSections();
+populateUnitSelects();
+</script>
+</body>
+</html>
